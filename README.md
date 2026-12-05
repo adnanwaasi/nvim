@@ -40,28 +40,41 @@ On first launch lazy.nvim installs every plugin at the versions pinned in `lazy-
 ## Layout
 
 ```
-init.lua                  entry point
-lazyvim.json              enabled LazyVim extras (Copilot and the extensions below)
-lua/config/lazy.lua       bootstraps and sets up lazy.nvim
-lua/config/options.lua    editor options
-lua/config/keymaps.lua    extra keymaps
-lua/config/autocmds.lua   extra autocommands
-lua/plugins/lsp.lua       LSP servers, diagnostics, Mason tools
+init.lua                    entry point (requires config.lazy)
+lazyvim.json                enabled LazyVim extras (Copilot and the extensions below)
+lazy-lock.json              pinned plugin versions
+lua/config/lazy.lua         bootstraps and sets up lazy.nvim + LazyVim
+lua/config/options.lua      editor options
+lua/config/keymaps.lua      extra keymaps (currently none, LazyVim defaults only)
+lua/config/autocmds.lua     extra autocommands (currently none)
+lua/plugins/lsp.lua         LSP servers, diagnostics, Mason tools
 lua/plugins/completion.lua  blink.cmp + lsp_signature
-lua/plugins/ui.lua        Catppuccin, lualine, noice, which-key, bufferline
+lua/plugins/ui.lua          Catppuccin, lualine, noice, which-key, bufferline
+lua/plugins/example.lua     LazyVim starter example spec (disabled, returns {})
+stylua.toml                 Lua formatting (2 spaces, 120 columns)
 ```
 
 ## What's configured
 
+### Base
+
+[LazyVim](https://github.com/LazyVim/LazyVim) via [lazy.nvim](https://github.com/folke/lazy.nvim). Custom plugin specs load eagerly (`lazy = false`), plugins track the latest git commit (`version = false`), and lazy.nvim checks for updates in the background without notifications. The leader key is LazyVim's default, `<Space>`.
+
 ### Options
 
-Absolute line numbers (no relative numbers), cursorline, a global statusline, and new splits open below and to the right.
+Absolute line numbers (no relative numbers), cursorline, a global statusline (`laststatus = 3`), slight popup-menu transparency (`pumblend = 10`), true colours, and new splits open below and to the right.
+
+### Keymaps
+
+There are no custom keymaps in `lua/config/keymaps.lua`; all of LazyVim's [default keymaps](https://www.lazyvim.org/keymaps) apply, plus the completion, Copilot and extension keys listed below. Press `<Space>` and wait for which-key to browse them.
 
 ### Language servers
 
 Installed and set up automatically: `lua_ls`, `pyright`, `ruff`, `ts_ls`, `eslint`, `clangd`, `gopls`, `rust_analyzer`, `bashls`, `jsonls`, `yamlls`, `html`, `cssls`, `tailwindcss`.
 
-Formatters and linters installed through Mason: `stylua`, `prettier`, `eslint_d`, `shfmt`, `shellcheck`, `black`, `ruff`, `clang-format`, `goimports`, `gofumpt`.
+Diagnostics use virtual text with a `●` prefix and Nerd Font signs. `lua_ls` is configured to skip third-party workspace checks and to complete function call snippets.
+
+Formatters and linters installed through Mason (via mason-tool-installer): `stylua`, `prettier`, `eslint_d`, `shfmt`, `shellcheck`, `black`, `ruff`, `clang-format`, `goimports`, `gofumpt`.
 
 ### Completion
 
@@ -106,17 +119,26 @@ Extra plugins enabled from LazyVim's extras. Toggle any of them from `:LazyExtra
 
 ### UI
 
-Catppuccin Mocha with dimmed inactive windows, rounded borders on floats and menus, a lualine statusline that shows the relative file path, noice's command palette, and slanted bufferline tabs with LSP diagnostics.
+- **Catppuccin Mocha** (`catppuccin/nvim`) with dimmed inactive windows (18%), terminal colours, mauve float borders and integrations for gitsigns, mason, noice, telescope, treesitter, which-key and more.
+- **lualine**: Catppuccin theme, global statusline showing mode, git branch, relative file path, diagnostics, diff, filetype, progress and location.
+- **noice.nvim**: command palette layout, long messages split out, bordered LSP docs and rounded cmdline/popup menus.
+- **which-key.nvim**: `modern` preset with rounded borders.
+- **bufferline.nvim**: slanted buffer tabs with LSP diagnostics.
+- Rounded borders on Mason, completion menu and documentation windows.
 
 ## Updating
 
 - `:Lazy sync` updates plugins and rewrites `lazy-lock.json`. Commit the lockfile so every machine gets the same versions.
 - `:Mason` shows installed language servers and tools and lets you update them.
 
-To pull in changes from the LazyVim starter template:
+To pull in changes from the [LazyVim starter](https://github.com/LazyVim/starter) template this config was created from:
 
 ```sh
 git remote add upstream https://github.com/LazyVim/starter.git  # once per clone
 git fetch upstream
 git merge upstream/main
 ```
+
+## License
+
+Apache License 2.0 (inherited from the LazyVim starter), see [`LICENSE`](LICENSE).
